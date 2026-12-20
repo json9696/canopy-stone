@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap'
+import { ScrollTrigger } from '../lib/gsap'
 import { Link } from 'react-router-dom'
 
 export interface Project {
@@ -56,40 +57,33 @@ export const projects: Project[] = [
 ]
 
 export default function Work() {
-  const galleryRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const el = galleryRef.current
-    const track = trackRef.current
-    if (!el || !track) return
+    // Force immediate scroll to top on mount
+    window.scrollTo(0, 0)
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
 
-    // Pin the gallery section and scroll the track horizontally
+    const container = containerRef.current
+    const track = trackRef.current
+    if (!container || !track) return
+
+    ScrollTrigger.refresh()
+
     const scrollTween = gsap.to(track, {
-      x: () => -(track.scrollWidth - window.innerWidth + 64), // Scroll only exactly to the end of content
+      x: () => -(track.scrollWidth - window.innerWidth + 64),
       ease: 'none',
       scrollTrigger: {
-        trigger: el,
-        start: 'top top',
+        trigger: container,
+        start: 'top 120px', // give enough headroom below header/nav
         end: () => `+=${track.scrollWidth - window.innerWidth}`,
         scrub: 1,
         pin: true,
+        pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-      },
-    })
-
-    // Reveal cards as they scroll horizontally into center
-    gsap.to('.work-card', {
-      scale: 1,
-      opacity: 1,
-      ease: 'none',
-      stagger: 0.05,
-      scrollTrigger: {
-        trigger: el,
-        start: 'top top',
-        end: () => `+=${track.scrollWidth}`,
-        scrub: 1,
       },
     })
 
@@ -99,19 +93,19 @@ export default function Work() {
   }, [])
 
   return (
-    <section className="section work-page">
-      <div className="container">
-        <div className="section__head">
-          <span className="section__kicker">Our work</span>
-          <h2 className="section__title">Recent projects</h2>
-          <p className="section__desc">
-            A selection of gardens, patios, and landscapes we’ve designed and installed across
-            the Portland area. Each project is unique — browse the work, then get in touch about yours.
-          </p>
-        </div>
+    <section className="section work-page" style={{ padding: '120px 0 60px 0' }}>
+      <div className="container" style={{ marginBottom: 40 }}>
+        <span className="section__kicker">Our work</span>
+        <h2 className="section__title">Recent projects</h2>
+        <p className="section__desc">
+          A selection of gardens, patios, and landscapes we’ve designed and installed across
+          the Portland area. Each project is unique — browse the work, then get in touch about yours.
+        </p>
+      </div>
 
-        {/* Horizontal scroll gallery */}
-        <div ref={galleryRef} className="work__gallery-wrap">
+      {/* Pinned horizontal gallery container */}
+      <div ref={containerRef} style={{ width: '100%', overflow: 'hidden' }}>
+        <div className="work__gallery-wrap" style={{ height: '380px', margin: 0 }}>
           <div className="work__gallery" ref={trackRef}>
             {projects.map((p) => (
               <Link
@@ -131,24 +125,14 @@ export default function Work() {
             ))}
           </div>
         </div>
+      </div>
 
-        {/* Project detail cards below */}
-        <div className="work__projects">
-          {projects.map((p) => (
-            <article key={p.id} className="work__project">
-              <div className="work__project-media">
-                <img src={p.img} alt="" width="700" height="500" loading="lazy" />
-              </div>
-              <div className="work__project-body">
-                <span className="work__project-place">{p.location}</span>
-                <h3 className="work__project-title">{p.title}</h3>
-                <p className="work__project-desc">{p.desc}</p>
-                <Link to="/contact" className="btn btn--outline btn--sm">
-                  Discuss this style
-                </Link>
-              </div>
-            </article>
-          ))}
+      {/* Green CTA section */}
+      <div className="container" style={{ marginTop: '80px' }}>
+        <div className="work-detail__cta">
+          <h3 className="section__title" style={{ color: 'var(--color-paper)' }}>Ready to transform your yard?</h3>
+          <p>Tell us about your project and we’ll schedule a free site visit.</p>
+          <Link to="/contact" className="btn btn--accent">Start Your Estimate</Link>
         </div>
       </div>
     </section>

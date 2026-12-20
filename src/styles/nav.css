@@ -29,7 +29,60 @@
   color: var(--color-ink);
 }
 
-/* Base styles for transparent nav */
+/* Dropdown */
+.nav__item--dropdown {
+  position: relative;
+}
+
+.nav__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: 12px 0;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s, visibility 0.2s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  z-index: 500;
+}
+
+.nav__dropdown--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+
+.nav__dropdown-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 20px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav__dropdown-item:hover {
+  background: var(--color-paper-2);
+}
+
+.nav__dropdown-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.nav__dropdown-cat {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
 .nav:not(.nav--scrolled) .nav__link {
   color: #fff;
 }

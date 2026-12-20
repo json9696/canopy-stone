@@ -2,17 +2,6 @@ import { useEffect } from 'react'
 import { gsap } from '../lib/gsap'
 import { Link } from 'react-router-dom'
 
-const areas = [
-  { name: 'Portland', neighborhoods: 'NW, NE, SE, SW, Downtown, Pearl, Alberta' },
-  { name: 'Lake Oswego', neighborhoods: '' },
-  { name: 'Sellwood', neighborhoods: '' },
-  { name: 'West Hills', neighborhoods: '' },
-  { name: 'Beaverton', neighborhoods: '' },
-  { name: 'Tigard', neighborhoods: '' },
-  { name: 'Happy Valley', neighborhoods: '' },
-  { name: 'Milwaukie', neighborhoods: '' },
-]
-
 export default function Areas() {
   useEffect(() => {
     gsap.from('.area__fade', {
@@ -42,15 +31,16 @@ export default function Areas() {
           </p>
         </div>
 
-        <div className="areas__grid">
-          {areas.map((a) => (
-            <article key={a.name} className="area__card area__fade">
-              <span className="area__name">{a.name}</span>
-              {a.neighborhoods && (
-                <span className="area__neighborhoods">{a.neighborhoods}</span>
-              )}
-            </article>
-          ))}
+        <div className="areas__map-container area__fade">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d186192.51939103604!2d-122.80931267500002!3d45.5424563!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54950b0b7da97427%3A0x1c36b9e6f3d5859e!2sPortland%2C%20OR!5e0!3m2!1sen!2sus!4v1734629472659!5m2!1sen!2sus"
+            width="100%"
+            height="450"
+            style={{ border: 0, borderRadius: 'var(--radius-card)' }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
 
         <div className="areas__map">

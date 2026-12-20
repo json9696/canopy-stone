@@ -1,11 +1,17 @@
 .services-page .services-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 48px;
   margin-top: 40px;
+  align-items: flex-start;
+}
+
+.service-item:nth-child(even) {
+  margin-top: 48px;
 }
 
 .service-item {
+  width: calc(50% - 24px);
   display: flex;
   gap: 32px;
   align-items: center;
@@ -14,6 +20,7 @@
   padding: 40px;
   background: var(--color-paper);
   transition: border-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  box-sizing: border-box;
 }
 
 .service-item:hover {

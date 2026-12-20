@@ -8,6 +8,7 @@ const links = [
   { to: '/services', label: 'Services', hasDropdown: true },
   { to: '/work', label: 'Our Work' },
   { to: '/about', label: 'About Us' },
+  { to: '/reviews', label: 'Client Reviews' },
   { to: '/areas', label: 'Service Areas' },
   { to: '/contact', label: 'Contact' },
 ]

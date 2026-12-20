@@ -8,6 +8,7 @@ import ServiceDetail from './pages/ServiceDetail'
 import Work from './pages/Work'
 import WorkDetail from './pages/WorkDetail'
 import About from './pages/About'
+import Reviews from './pages/Reviews'
 import Areas from './pages/Areas'
 import Contact from './pages/Contact'
 
@@ -18,6 +19,7 @@ import './styles/home.css'
 import './styles/services.css'
 import './styles/work.css'
 import './styles/about.css'
+import './styles/reviews.css'
 import './styles/areas.css'
 import './styles/contact.css'
 import './styles/opacity-fix.css'
@@ -36,6 +38,7 @@ export default function App() {
             <Route path="/work" element={<Work />} />
             <Route path="/work/:id" element={<WorkDetail />} />
             <Route path="/about" element={<About />} />
+            <Route path="/reviews" element={<Reviews />} />
             <Route path="/areas" element={<Areas />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>

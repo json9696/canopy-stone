@@ -185,6 +185,11 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <Link to="/reviews" className="btn btn--outline btn--sm">
+              See all client reviews
+            </Link>
+          </div>
         </div>
       </section>
 

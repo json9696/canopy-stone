@@ -6,22 +6,23 @@ export default function ScrollToTop() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    // Enable smooth scroll behavior to achieve the desired transition
-    document.documentElement.style.scrollBehavior = 'smooth'
+    // For the Our Work page, jump immediately; for others, use smooth scroll
+    const isWorkPage = pathname === '/work'
 
-    // Smooth scroll to top
+    document.documentElement.style.scrollBehavior = isWorkPage ? 'auto' : 'smooth'
+
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: isWorkPage ? 'instant' : 'smooth'
     })
 
     // Kill all active triggers immediately
     ScrollTrigger.getAll().forEach(t => t.kill())
 
-    // Wait for the smooth scroll to finish, then refresh GSAP
+    // Wait for the scroll to finish (or immediately for work page)
     const timer = setTimeout(() => {
       ScrollTrigger.refresh()
-    }, 600)
+    }, isWorkPage ? 50 : 600)
 
     return () => clearTimeout(timer)
   }, [pathname])

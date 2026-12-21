@@ -74,12 +74,16 @@ export default function Reviews() {
     document.documentElement.scrollTop = 0
     document.body.scrollTop = 0
 
-    gsap.from('.reviews-fade', {
-      y: 40,
-      autoAlpha: 1, // ensure opacity stays 1 immediately
-      duration: 0.8,
-      ease: 'power3.out',
+    const ctx = gsap.context(() => {
+      gsap.from('.reviews-fade', {
+        y: 40,
+        autoAlpha: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+      })
     })
+
+    return () => ctx.revert()
   }, [])
 
   return (

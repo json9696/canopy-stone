@@ -3,13 +3,6 @@
   padding-top: 140px;
 }
 
-/* Ensure no opacity issues */
-.reviews-page,
-.reviews-page * {
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
 .reviews-summary {
   display: flex;
   justify-content: flex-start;

@@ -12,29 +12,29 @@ export default function ServiceDetail() {
     const el = mainRef.current
     if (!el || !service) return
 
-    gsap.from('.detail__fade', {
-      y: 30,
-      autoAlpha: 0,
-      stagger: 0.1,
-      duration: 0.7,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+    const ctx = gsap.context(() => {
+      gsap.from('.detail__fade', {
+        y: 30,
+        autoAlpha: 0,
+        stagger: 0.1,
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      })
+
+      gsap.to('.detail__hero-image', {
+        yPercent: 15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      })
     })
 
-    const parallax = gsap.to('.detail__hero-image', {
-      yPercent: 15,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 1,
-      },
-    })
-
-    return () => {
-      parallax?.kill()
-    }
+    return () => ctx.revert()
   }, [service])
 
   if (!service) {

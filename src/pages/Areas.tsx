@@ -4,19 +4,23 @@ import { Link } from 'react-router-dom'
 
 export default function Areas() {
   useEffect(() => {
-    gsap.from('.area__fade', {
-      y: 50,
-      scale: 0.96,
-      autoAlpha: 0,
-      stagger: 0.1,
-      duration: 0.9,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.areas',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse'
-      },
+    const ctx = gsap.context(() => {
+      gsap.from('.area__fade', {
+        y: 50,
+        scale: 0.96,
+        autoAlpha: 0,
+        stagger: 0.1,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.areas',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+      })
     })
+
+    return () => ctx.revert()
   }, [])
 
   return (

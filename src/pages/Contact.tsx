@@ -23,18 +23,22 @@ export default function Contact() {
   const [service, setService] = useState('')
 
   useEffect(() => {
-    gsap.from('.contact__fade', {
-      y: 50,
-      autoAlpha: 0,
-      stagger: 0.15,
-      duration: 1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.contact',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse'
-      },
+    const ctx = gsap.context(() => {
+      gsap.from('.contact__fade', {
+        y: 50,
+        autoAlpha: 0,
+        stagger: 0.15,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.contact',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+      })
     })
+
+    return () => ctx.revert()
   }, [])
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {

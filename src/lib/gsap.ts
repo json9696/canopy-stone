@@ -1,10 +1,11 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import { useReducedMotion } from 'motion/react'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
-export { gsap, ScrollTrigger }
+export { gsap, ScrollTrigger, ScrollToPlugin }
 
 export function killAll() {
   ScrollTrigger.getAll().forEach((t) => t.kill())

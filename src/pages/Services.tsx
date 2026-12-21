@@ -5,19 +5,23 @@ import { services } from '../data/services'
 
 export default function Services() {
   useEffect(() => {
-    gsap.from('.service-item', {
-      y: 50,
-      scale: 0.96,
-      autoAlpha: 0,
-      stagger: 0.12,
-      duration: 0.9,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.services-list',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse',
-      },
+    const ctx = gsap.context(() => {
+      gsap.from('.service-item', {
+        y: 50,
+        scale: 0.96,
+        autoAlpha: 0,
+        stagger: 0.12,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.services-list',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse',
+        },
+      })
     })
+
+    return () => ctx.revert()
   }, [])
 
   const list = Object.values(services)

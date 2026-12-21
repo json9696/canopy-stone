@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { gsap, ScrollTrigger } from '../lib/gsap'
+import { gsap } from '../lib/gsap'
 
 export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null)
@@ -11,66 +11,63 @@ export default function Home() {
     const copy = copyRef.current
     if (!el) return
 
-    const badge = copy?.querySelector('.hero-badge')
-    const title = copy?.querySelector('.hero-text h1')
-    const lead = copy?.querySelector('.hero-text p')
-    const cta = copy?.querySelector('.hero-cta-group')
-    const trust = copy?.querySelector('.hero-trust')
-    const scroll = copy?.querySelector('.hero-scroll')
-    const targets = [badge, title, lead, cta, trust, scroll].filter((t): t is Element => !!t)
+    const ctx = gsap.context(() => {
+      const badge = copy?.querySelector('.hero-badge')
+      const title = copy?.querySelector('.hero-text h1')
+      const lead = copy?.querySelector('.hero-text p')
+      const cta = copy?.querySelector('.hero-cta-group')
+      const trust = copy?.querySelector('.hero-trust')
+      const scroll = copy?.querySelector('.hero-scroll')
+      const targets = [badge, title, lead, cta, trust, scroll].filter((t): t is Element => !!t)
 
-    gsap.set(targets, { autoAlpha: 0, y: 40 })
+      gsap.set(targets, { autoAlpha: 0, y: 40 })
 
-    const tl = gsap.timeline({ delay: 0.1 })
-    targets.forEach((t, i) => {
-      tl.to(t, { autoAlpha: 1, y: 0, duration: 1.2, ease: 'power3.out' }, i === 0 ? 0 : '-=0.6')
+      const tl = gsap.timeline({ delay: 0.1 })
+      targets.forEach((t, i) => {
+        tl.to(t, { autoAlpha: 1, y: 0, duration: 1.2, ease: 'power3.out' }, i === 0 ? 0 : '-=0.6')
+      })
+
+      // Cinematic scale & rotation
+      gsap.fromTo(
+        '.hero-reveal-wrap',
+        { clipPath: 'circle(10% at 50% 50%)', scale: 1.35, rotate: 2 },
+        { clipPath: 'circle(100% at 50% 50%)', scale: 1, rotate: 0, duration: 2.2, ease: 'power3.out' }
+      )
+
+      // Scroll reveals
+      gsap.utils.toArray<HTMLElement>('.section').forEach((section) => {
+        const items = section.querySelectorAll('.section__head, .service-card, .testimonial__card, .cta__wrap')
+        if (items.length) {
+          gsap.set(items, { autoAlpha: 0, y: 60 })
+          gsap.to(items, {
+            y: 0,
+            autoAlpha: 1,
+            duration: 1,
+            ease: 'power3.out',
+            stagger: 0.15,
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse',
+            },
+          })
+        }
+      })
+
+      // Parallax on hero background image
+      gsap.to('.hero-image', {
+        yPercent: 22,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      })
     })
 
-    // Cinematic scale & rotation
-    const reveal = gsap.fromTo(
-      '.hero-reveal-wrap',
-      { clipPath: 'circle(10% at 50% 50%)', scale: 1.35, rotate: 2 },
-      { clipPath: 'circle(100% at 50% 50%)', scale: 1, rotate: 0, duration: 2.2, ease: 'power3.out' }
-    )
-
-    // Scroll reveals
-    gsap.utils.toArray<HTMLElement>('.section').forEach((section) => {
-      const items = section.querySelectorAll('.section__head, .service-card, .testimonial__card, .cta__wrap')
-      if (items.length) {
-        gsap.set(items, { autoAlpha: 0, y: 60 })
-        gsap.to(items, {
-          y: 0,
-          autoAlpha: 1,
-          duration: 1,
-          ease: 'power3.out',
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
-        })
-      }
-    })
-
-    // Parallax on hero background image
-    const parallax = gsap.to('.hero-image', {
-      yPercent: 22,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 1,
-      },
-    })
-
-    return () => {
-      parallax?.kill()
-      tl.kill()
-      reveal.kill()
-      ScrollTrigger.getAll().forEach(t => t.kill())
-    }
+    return () => ctx.revert()
   }, [])
 
   return (

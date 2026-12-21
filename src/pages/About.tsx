@@ -28,19 +28,23 @@ const team = [
 
 export default function About() {
   useEffect(() => {
-    gsap.from('.about__fade', {
-      y: 60,
-      scale: 0.95,
-      autoAlpha: 0,
-      stagger: 0.15,
-      duration: 1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.about',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse'
-      },
+    const ctx = gsap.context(() => {
+      gsap.from('.about__fade', {
+        y: 60,
+        scale: 0.95,
+        autoAlpha: 0,
+        stagger: 0.15,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.about',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+      })
     })
+
+    return () => ctx.revert()
   }, [])
 
   return (

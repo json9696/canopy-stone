@@ -81,24 +81,27 @@ export default function Work() {
 
     ScrollTrigger.refresh()
 
-    const scrollTween = gsap.to(track, {
-      x: () => -(track.scrollWidth - window.innerWidth + 64),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: container,
-        start: 'top 120px', // give enough headroom below header/nav
-        end: () => `+=${track.scrollWidth - window.innerWidth}`,
-        scrub: 1,
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      },
+    const ctx = gsap.context(() => {
+      const scrollTween = gsap.to(track, {
+        x: () => -(track.scrollWidth - window.innerWidth + 64),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top 120px', // give enough headroom below header/nav
+          end: () => `+=${track.scrollWidth - window.innerWidth}`,
+          scrub: 1,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      })
+      return () => {
+        scrollTween.kill()
+      }
     })
 
-    return () => {
-      scrollTween.kill()
-    }
+    return () => ctx.revert()
   }, [])
 
   return (

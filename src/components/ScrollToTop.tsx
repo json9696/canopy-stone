@@ -1,30 +1,42 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { ScrollTrigger } from '../lib/gsap'
+import { gsap, ScrollTrigger } from '../lib/gsap'
 
 export default function ScrollToTop() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    // For the Our Work page, jump immediately; for others, use smooth scroll
+    // 'Our Work' page (pathname === '/work') uses instant scroll to avoid pin bugs.
+    // All other pages glide to the top with a GSAP tween so ScrollTrigger stays in sync.
     const isWorkPage = pathname === '/work'
 
-    document.documentElement.style.scrollBehavior = isWorkPage ? 'auto' : 'smooth'
+    let tween: gsap.core.Tween | undefined
 
-    window.scrollTo({
-      top: 0,
-      behavior: isWorkPage ? 'instant' : 'smooth'
-    })
+    if (isWorkPage) {
+      window.scrollTo(0, 0)
+    } else {
+      // Kill any in-flight scroll tween from a fast navigation before starting a new one
+      gsap.killTweensOf(window)
+      tween = gsap.to(window, {
+        scrollTo: 0,
+        duration: 0.9,
+        ease: 'power3.inOut',
+        onComplete: () => ScrollTrigger.refresh(),
+      })
+    }
 
-    // Kill all active triggers immediately
-    ScrollTrigger.getAll().forEach(t => t.kill())
+    // Refresh triggers on route change after DOM has settled
+    const timer = setTimeout(
+      () => {
+        ScrollTrigger.refresh()
+      },
+      isWorkPage ? 50 : 600
+    )
 
-    // Wait for the scroll to finish (or immediately for work page)
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh()
-    }, isWorkPage ? 50 : 600)
-
-    return () => clearTimeout(timer)
+    return () => {
+      tween?.kill()
+      clearTimeout(timer)
+    }
   }, [pathname])
 
   return null

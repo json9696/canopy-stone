@@ -56,6 +56,15 @@ export const projects: Project[] = [
   },
 ]
 
+const extraPhotos = [
+  '/images/gallery-1.jpg',
+  '/images/services-design.jpg',
+  '/images/services-hardscape.jpg',
+  '/images/about.jpg',
+  '/images/services-lawn.jpg',
+  '/images/gallery-1.jpg',
+]
+
 export default function Work() {
   const containerRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -124,6 +133,17 @@ export default function Work() {
               </Link>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Extra photo grid directly after the gallery */}
+      <div className="container work__more">
+        <div className="work__more-grid">
+          {extraPhotos.map((img, i) => (
+            <div key={i} className="work__more-item">
+              <img src={img} alt="" width="700" height="500" loading="lazy" />
+            </div>
+          ))}
         </div>
       </div>
 

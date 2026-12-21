@@ -14,15 +14,18 @@ export default function ScrollToTop() {
     }
 
     const isWorkPage = location.pathname === '/work'
+    const isContactPage = location.pathname === '/contact'
     const savedScrollKey = `scroll_${location.pathname}`
     const savedPos = sessionStorage.getItem(savedScrollKey)
 
     if (isFirstRender.current) {
       isFirstRender.current = false
-      // On initial load / reload, if there's a saved scroll position, scroll down to it gracefully
-      if (savedPos && Number(savedPos) > 10) {
+      // On initial load / reload: Contact page always lands at top, others restore position
+      if (isContactPage) {
+        window.scrollTo(0, 0)
+      } else if (savedPos && Number(savedPos) > 10) {
         const targetY = Number(savedPos)
-        window.scrollTo(0, 0) // start at top briefly or directly tween
+        window.scrollTo(0, 0)
         gsap.to(window, {
           scrollTo: targetY,
           duration: 1.0,
@@ -38,7 +41,9 @@ export default function ScrollToTop() {
 
     if (navType === 'POP') {
       // Browser back/forward button
-      if (savedPos && Number(savedPos) > 10) {
+      if (isContactPage) {
+        window.scrollTo(0, 0)
+      } else if (savedPos && Number(savedPos) > 10) {
         window.scrollTo(0, Number(savedPos))
       } else if (isWorkPage) {
         window.scrollTo(0, 0)
@@ -53,7 +58,7 @@ export default function ScrollToTop() {
       }
     } else {
       // Normal link click navigation -> scroll to top
-      if (isWorkPage) {
+      if (isWorkPage || isContactPage) {
         window.scrollTo(0, 0)
       } else {
         gsap.killTweensOf(window)
@@ -70,7 +75,7 @@ export default function ScrollToTop() {
       () => {
         ScrollTrigger.refresh()
       },
-      isWorkPage ? 50 : 600
+      isWorkPage || isContactPage ? 50 : 600
     )
 
     return () => {

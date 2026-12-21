@@ -70,24 +70,23 @@ const reviews = [
 
 export default function Reviews() {
   useEffect(() => {
-    gsap.from('.reviews__fade', {
-      y: 50,
+    window.scrollTo(0, 0)
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
+
+    gsap.from('.reviews-fade', {
+      y: 40,
       autoAlpha: 0,
-      stagger: 0.08,
-      duration: 0.9,
+      stagger: 0.1,
+      duration: 1,
       ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.reviews-page',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse',
-      },
     })
   }, [])
 
   return (
-    <section className="section section--narrow reviews-page">
+    <section className="section section--narrow reviews-page" style={{ paddingTop: '140px' }}>
       <div className="container">
-        <div className="section__head">
+        <div className="section__head reviews-fade">
           <span className="section__kicker">Client reviews</span>
           <h2 className="section__title">What our clients say</h2>
           <p className="section__desc">
@@ -96,40 +95,42 @@ export default function Reviews() {
           </p>
         </div>
 
-        <div className="reviews-summary reviews__fade">
-          <div className="reviews-summary__item">
-            <span className="reviews-summary__number">4.9</span>
-            <span className="reviews-summary__label">Average Rating</span>
+        <div className="hero-trust reviews-fade" style={{ borderTop: '1px solid var(--color-rule)', borderBottom: '1px solid var(--color-rule)', padding: '36px 0', marginBottom: '64px', justifyContent: 'flex-start', gap: '64px' }}>
+          <div className="hero-trust-item" style={{ alignItems: 'flex-start' }}>
+            <span className="hero-trust-number" style={{ color: 'var(--color-accent)' }}>4.9</span>
+            <span className="hero-trust-label">Average Rating</span>
           </div>
-          <div className="reviews-summary__item">
-            <span className="reviews-summary__number">280+</span>
-            <span className="reviews-summary__label">Gardens Completed</span>
+          <div className="hero-trust-item" style={{ alignItems: 'flex-start' }}>
+            <span className="hero-trust-number" style={{ color: 'var(--color-accent)' }}>280+</span>
+            <span className="hero-trust-label">Gardens Completed</span>
           </div>
-          <div className="reviews-summary__item">
-            <span className="reviews-summary__number">14+</span>
-            <span className="reviews-summary__label">Years in Business</span>
+          <div className="hero-trust-item" style={{ alignItems: 'flex-start' }}>
+            <span className="hero-trust-number" style={{ color: 'var(--color-accent)' }}>14+</span>
+            <span className="hero-trust-label">Years in Business</span>
           </div>
         </div>
 
-        <div className="reviews__grid">
+        <div className="testimonial__grid reviews-fade">
           {reviews.map((r) => (
-            <div key={r.name} className="reviews__card">
-              <div className="reviews__stars" aria-label={`${r.stars} out of 5 stars`}>
-                {'★'.repeat(r.stars)}
+            <div key={r.name} className="testimonial__card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ color: 'var(--color-accent)', letterSpacing: '2px', fontSize: '0.85rem' }} aria-label={`${r.stars} out of 5 stars`}>
+                  {'★'.repeat(r.stars)}
+                </div>
+                <div className="testimonial__quote">“{r.quote}”</div>
               </div>
-              <blockquote className="reviews__quote">“{r.quote}”</blockquote>
-              <div className="reviews__meta">
-                <span className="reviews__service">{r.service}</span>
+              <div className="testimonial__meta" style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--color-rule)' }}>
+                <span style={{ fontSize: '0.75rem', letterSpacing: '0.12em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: '4px', display: 'block' }}>{r.service}</span>
                 <strong>{r.name}</strong>
-                <span className="reviews__place">{r.place}</span>
+                <span className="testimonial__place">{r.place}</span>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="cta__wrap reviews__cta">
+        <div className="cta__wrap reviews-fade" style={{ marginTop: '80px' }}>
           <div className="cta__copy">
-            <h2 className="section__title">Ready to join them?</h2>
+            <h2 className="section__title" style={{ color: 'var(--color-paper)' }}>Ready to join them?</h2>
             <p className="section__desc">Schedule a free site visit and see what your yard could become.</p>
           </div>
           <Link to="/contact" className="btn btn--accent btn--lg">Request an Estimate</Link>

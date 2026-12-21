@@ -70,10 +70,6 @@ const reviews = [
 
 export default function Reviews() {
   useEffect(() => {
-    window.scrollTo(0, 0)
-    document.documentElement.scrollTop = 0
-    document.body.scrollTop = 0
-
     const ctx = gsap.context(() => {
       gsap.from('.reviews-fade', {
         y: 40,

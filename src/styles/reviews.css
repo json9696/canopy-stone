@@ -1,113 +1,49 @@
-/* Client Reviews page */
+/* Client Reviews page overrides and fixes */
+.reviews-page {
+  padding-top: 140px;
+}
+
+/* Ensure no opacity issues */
+.reviews-page,
+.reviews-page * {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 .reviews-summary {
   display: flex;
-  gap: 48px;
-  flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 64px;
   border-top: 1px solid var(--color-rule);
   border-bottom: 1px solid var(--color-rule);
-  padding: 32px 0;
-  margin-bottom: 56px;
+  padding: 36px 0;
+  margin-bottom: 64px;
 }
 
-.reviews-summary__item {
+.reviews-stat {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 6px;
-  align-items: center;
-  text-align: center;
 }
 
-.reviews-summary__number {
+.reviews-stat-number {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: 2.5rem;
   color: var(--color-accent);
   line-height: 1;
 }
 
-.reviews-summary__label {
-  font-size: 0.8rem;
+.reviews-stat-label {
+  font-size: 0.85rem;
   letter-spacing: 0.12em;
   color: var(--color-muted);
   text-transform: uppercase;
 }
 
-.reviews__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.reviews__card {
-  padding: 40px 32px;
-  background: var(--color-paper-2);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-card);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
-}
-
-.reviews__card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(39, 48, 40, 0.06);
-}
-
-.reviews__stars {
-  color: var(--color-accent);
-  letter-spacing: 2px;
-  font-size: 0.9rem;
-}
-
-.reviews__quote {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--color-ink);
-  line-height: 1.55;
-  font-style: italic;
-  margin: 0;
-  flex: 1;
-}
-
-.reviews__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.reviews__meta strong {
-  font-size: 1rem;
-  color: var(--color-ink);
-}
-
-.reviews__place {
-  font-size: 0.85rem;
-  color: var(--color-muted);
-}
-
-.reviews__service {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--color-accent);
-  text-transform: uppercase;
-}
-
-.reviews__cta {
-  margin-top: 64px;
-}
-
-@media (max-width: 900px) {
-  .reviews__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (max-width: 600px) {
-  .reviews__grid {
-    grid-template-columns: 1fr;
-  }
   .reviews-summary {
     gap: 28px;
+    flex-wrap: wrap;
   }
 }

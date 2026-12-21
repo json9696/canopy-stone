@@ -76,15 +76,14 @@ export default function Reviews() {
 
     gsap.from('.reviews-fade', {
       y: 40,
-      autoAlpha: 0,
-      stagger: 0.1,
-      duration: 1,
+      autoAlpha: 1, // ensure opacity stays 1 immediately
+      duration: 0.8,
       ease: 'power3.out',
     })
   }, [])
 
   return (
-    <section className="section section--narrow reviews-page" style={{ paddingTop: '140px' }}>
+    <section className="section section--narrow reviews-page">
       <div className="container">
         <div className="section__head reviews-fade">
           <span className="section__kicker">Client reviews</span>
@@ -95,18 +94,18 @@ export default function Reviews() {
           </p>
         </div>
 
-        <div className="hero-trust reviews-fade" style={{ borderTop: '1px solid var(--color-rule)', borderBottom: '1px solid var(--color-rule)', padding: '36px 0', marginBottom: '64px', justifyContent: 'flex-start', gap: '64px' }}>
-          <div className="hero-trust-item" style={{ alignItems: 'flex-start' }}>
-            <span className="hero-trust-number" style={{ color: 'var(--color-accent)' }}>4.9</span>
-            <span className="hero-trust-label">Average Rating</span>
+        <div className="reviews-summary reviews-fade">
+          <div className="reviews-stat">
+            <span className="reviews-stat-number">4.9</span>
+            <span className="reviews-stat-label">Average Rating</span>
           </div>
-          <div className="hero-trust-item" style={{ alignItems: 'flex-start' }}>
-            <span className="hero-trust-number" style={{ color: 'var(--color-accent)' }}>280+</span>
-            <span className="hero-trust-label">Gardens Completed</span>
+          <div className="reviews-stat">
+            <span className="reviews-stat-number">280+</span>
+            <span className="reviews-stat-label">Gardens Completed</span>
           </div>
-          <div className="hero-trust-item" style={{ alignItems: 'flex-start' }}>
-            <span className="hero-trust-number" style={{ color: 'var(--color-accent)' }}>14+</span>
-            <span className="hero-trust-label">Years in Business</span>
+          <div className="reviews-stat">
+            <span className="reviews-stat-number">14+</span>
+            <span className="reviews-stat-label">Years in Business</span>
           </div>
         </div>
 

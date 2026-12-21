@@ -22,6 +22,7 @@ import './styles/about.css'
 import './styles/reviews.css'
 import './styles/areas.css'
 import './styles/contact.css'
+import './styles/opacity-fix.css'
 
 export default function App() {
   return (

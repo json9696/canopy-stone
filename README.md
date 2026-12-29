@@ -1,32 +1,14 @@
-# React + TypeScript + Vite
+# Canopy & Stone (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+    npm install
+    npm run dev      # local development
+    npm run build    # production files in dist/
 
-Currently, two official plugins are available:
+- `src/components/` pages and shared pieces
+- `src/data.js` services, projects, reviews and other content
+- `src/Effects.jsx` scroll-to-top, progress bar and reveals
+- `src/motion.css` animation and layout overrides on top of `src/styles.css`
+- `public/images/` photos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Hosting: the site uses clean URLs, so set the host to serve `index.html` for unknown paths.
+Code recovered from the compiled site keeps some short variable names (`e`, `t`, `n`).
